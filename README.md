@@ -6,6 +6,20 @@ This project is an end-to-end initiative to develop "Turjuman," a highly special
 
 2. **Efficient Model Fine-Tuning**: The compact yet powerful **Qwen-1.5B** model was fine-tuned using the **LoRA** technique for optimal performance without the need for extensive computational resources.
 
+## Results
+
+Training and validation loss around the halfway point of fine-tuning: training **0.405**, validation **0.620**. The curves below are from that run.
+
+<img src="assets/Training.png" alt="Training loss curve" width="45%" /> <img src="assets/evaluation.png" alt="Validation curve" width="45%" />
+
+### Before and after
+
+The same input translated by the base model and by the fine-tuned model.
+
+<img src="assets/before.png" alt="Translation before fine-tuning" width="45%" /> <img src="assets/after.png" alt="Translation after fine-tuning" width="45%" />
+
+The repo does not publish a BLEU or chrF score: the fine-tuned weights and a held-out test split are not included here, so no automated quality metric is claimed.
+
 ## Phase 1: Data Pipeline & Knowledge Distillation
 <img src="assets/phase11.png" alt="phase1" width="40%" />   <img src="assets/knowledge_distilation.png" alt="knowledge_distilation" width="40%"/>
 
@@ -33,17 +47,6 @@ With a high-quality dataset of over 3,000 structured examples, the next phase fo
 3. **Efficient Fine-Tuning with LoRA**: To make the training computationally efficient, Low-Rank Adaptation **(LoRA)** was implemented via the peft library. This technique involves training only a small subset of the model's weights, significantly reducing memory and time requirements while achieving results comparable to full fine-tuning.
 
 4. **Experiment Tracking**: The training process, including metrics like loss and performance, was meticulously tracked and visualized using **Weights & Biases (W&B)**.
-
-------------------------
-### Project Outcome
-The result of this project is "Turjuman," a fine-tuned model that excels at providing detailed, context-aware translations from English to Arabic. The model demonstrated strong learning progress during training. Notably, around the halfway mark of the fine-tuning process, it achieved a promising training loss of 0.405 and a validation loss of 0.62, indicating effective generalization on the custom-built dataset. <img src="assets/Training.png" alt="Training" width="40%" /> <img src="assets/evaluation.png" alt="evaluation" width="40%" />
-
-### The effectiveness of the fine-tuning process is visually represented in the output comparisons below..
-### Before
-<img src="assets/before.png" alt="before" width="40%" />
-
-### After
-<img src="assets/after.png" alt="after" width="40%" />
 
 ------------------------
 ### Technology Stack
